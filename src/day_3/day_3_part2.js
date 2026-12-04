@@ -26,9 +26,9 @@ function determineSquares(grid, row, col) {
 
   do {
     i++;
-    bottom = grid.at(row + i)?.at(col);
-    right = grid.at(row)?.at(col + i);
-    diagonal = grid.at(row + i)?.at(col + i);
+    bottom = grid[row + i]?.[col];
+    right = grid[row]?.[col + i];
+    diagonal = grid[row + i]?.[col + i];
 
     if (bottom === '#' && right === '#' && diagonal === '#') {
       total++;
@@ -51,11 +51,9 @@ function determineRotations(grid, row, col, i) {
   do {
     j++;
 
-    if (col - j < 0) break;
-
-    bottom = grid.at(row + i)?.at(col - j);
-    right = grid.at(row + j)?.at(col + i);
-    diagonal = grid.at(row + i + j)?.at(col + i - j);
+    bottom = grid[row + i]?.[col - j];
+    right = grid[row + j]?.[col + i];
+    diagonal = grid[row + i + j]?.[col + i - j];
 
     if (bottom === '#' && right === '#' && diagonal === '#') {
       total++;

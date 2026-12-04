@@ -26,9 +26,9 @@ function determineSquares(grid, row, col) {
 
   do {
     i++;
-    bottom = grid.at(row + i)?.at(col);
-    right = grid.at(row)?.at(col + i);
-    diagonal = grid.at(row + i)?.at(col + i);
+    bottom = grid[row + i]?.[col];
+    right = grid[row]?.[col + i];
+    diagonal = grid[row + i]?.[col + i];
 
     if (bottom === '#' && right === '#' && diagonal === '#') {
       total++;
